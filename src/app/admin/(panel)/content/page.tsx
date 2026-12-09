@@ -38,6 +38,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
       { key: "showreel.title", label: "Title" },
       { key: "showreel.description", label: "Description", type: "textarea" },
       { key: "showreel.videoUrl", label: "Showreel video", type: "video" },
+      { key: "showreel.poster", label: "Showreel cover image (optional, 16:9 — empty = a frame from the video)", type: "image" },
     ],
   },
   {

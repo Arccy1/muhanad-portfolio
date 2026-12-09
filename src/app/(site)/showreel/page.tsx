@@ -44,7 +44,7 @@ export default async function ShowreelPage() {
               <div className="viewfinder relative">
                 <VideoPlayer
                   src={videoUrl}
-                  poster={asset("/images/showreel-poster.svg")}
+                  poster={content["showreel.poster"] || undefined}
                   title="Showreel 2026"
                   className="shadow-glow-lg"
                 />

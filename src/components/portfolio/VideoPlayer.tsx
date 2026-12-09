@@ -11,6 +11,9 @@ type Props = {
   className?: string;
 };
 
+/** Frame shown as the cover when no poster image is set (skips black intro frames). */
+const COVER_FRAME_SECONDS = 2;
+
 /** True for YouTube/Vimeo links which render as privacy-friendly iframes. */
 function isEmbed(src: string): boolean {
   return /youtube\.com|youtu\.be|vimeo\.com/i.test(src);
@@ -29,6 +32,8 @@ export default function VideoPlayer({ src, poster, title, className }: Props) {
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
   const resolvedSrc = asset(src);
+  const ytId = resolvedSrc.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/i)?.[1];
+  const ytThumb = ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : "";
 
   return (
     <div className={cn("group relative aspect-video w-full overflow-hidden rounded-2xl border border-white/10 bg-black shadow-card", className)}>
@@ -79,9 +84,20 @@ export default function VideoPlayer({ src, poster, title, className }: Props) {
           className="relative block h-full w-full"
           aria-label={title ? `Play video: ${title}` : "Play video"}
         >
-          {poster ? (
+          {poster || ytThumb ? (
             // eslint-disable-next-line @next/next/no-img-element
-            <img src={poster} alt="" className="h-full w-full object-cover" loading="lazy" />
+            <img src={poster || ytThumb} alt="" className="h-full w-full object-cover" loading="lazy" />
+          ) : !isEmbed(resolvedSrc) ? (
+            // No cover set: show a real frame of the video itself (#t seeks to it; nothing plays)
+            <video
+              src={`${resolvedSrc}#t=${COVER_FRAME_SECONDS}`}
+              muted
+              playsInline
+              preload="metadata"
+              tabIndex={-1}
+              aria-hidden
+              className="pointer-events-none h-full w-full object-cover"
+            />
           ) : (
             <div className="h-full w-full bg-gradient-to-br from-ink-900 to-brand-950" />
           )}
