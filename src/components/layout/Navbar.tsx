@@ -70,7 +70,8 @@ export default function Navbar() {
           </span>
         </Link>
 
-        <ul className="hidden items-center gap-1 lg:flex">
+        {/* xl, not lg: 7 links + actions overflow the bar between 1024–1280px */}
+        <ul className="hidden items-center gap-1 xl:flex">
           {LINKS.map((link) => (
             <li key={link.href}>
               <Link
@@ -129,7 +130,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white lg:hidden"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 text-white xl:hidden"
             aria-expanded={open}
             aria-label={open ? "Close menu" : "Open menu"}
           >
@@ -145,7 +146,7 @@ export default function Navbar() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="overflow-hidden border-b border-white/5 bg-ink/95 backdrop-blur-md lg:hidden"
+            className="overflow-hidden border-b border-white/5 bg-ink/95 backdrop-blur-md xl:hidden"
           >
             <ul className="space-y-1 px-5 pb-6 pt-2">
               {LINKS.map((link, i) => (

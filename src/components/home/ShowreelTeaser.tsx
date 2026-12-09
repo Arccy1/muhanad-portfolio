@@ -14,7 +14,7 @@ type Props = {
 /** Full-width cinematic showreel band — framed like a film preview. */
 export default function ShowreelTeaser({ title, description, videoUrl, poster }: Props) {
   return (
-    <section className="relative py-24 lg:py-28">
+    <section className="relative overflow-x-clip py-24 lg:py-28">
       <div
         aria-hidden
         className="pointer-events-none absolute left-1/2 top-1/2 h-[480px] w-[820px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-900/25 blur-[150px]"

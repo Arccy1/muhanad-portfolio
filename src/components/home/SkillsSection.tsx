@@ -10,17 +10,22 @@ function SkillBar({ skill, index }: { skill: SkillDTO; index: number }) {
         <span className="text-sm font-medium text-zinc-200">{skill.name}</span>
         <span className="font-display text-lg text-brand-400">{skill.level}%</span>
       </div>
-      <div className="h-2 overflow-hidden rounded-full bg-white/[0.06]" role="progressbar" aria-valuenow={skill.level} aria-valuemin={0} aria-valuemax={100} aria-label={skill.name}>
+      {/* observe the full-width track: a 0-width bar near the screen edge never "enters" the viewport */}
+      <motion.div
+        className="h-2 overflow-hidden rounded-full bg-white/[0.06]"
+        role="progressbar" aria-valuenow={skill.level} aria-valuemin={0} aria-valuemax={100} aria-label={skill.name}
+        initial="hidden"
+        whileInView="shown"
+        viewport={{ once: true, margin: "-40px 0px" }}
+      >
         <motion.div
           className="relative h-full rounded-full bg-gradient-to-r from-brand-700 via-brand-500 to-brand-300"
-          initial={{ width: 0 }}
-          whileInView={{ width: `${skill.level}%` }}
-          viewport={{ once: true, margin: "-40px" }}
+          variants={{ hidden: { width: 0 }, shown: { width: `${skill.level}%` } }}
           transition={{ duration: 1.2, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
         >
           <span className="absolute inset-0 rounded-full bg-white/20 [mask-image:linear-gradient(90deg,transparent,black)]" />
         </motion.div>
-      </div>
+      </motion.div>
     </div>
   );
 }
