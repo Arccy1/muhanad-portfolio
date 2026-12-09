@@ -86,11 +86,14 @@ export default function AdminContentPage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
+  const [saveError, setSaveError] = useState("");
+  const [original, setOriginal] = useState<Record<string, string>>({});
 
   const load = useCallback(async () => {
     const res = await fetch("/api/content");
     const data = await res.json();
     setValues(data.content ?? {});
+    setOriginal(data.content ?? {});
     setLoading(false);
   }, []);
 
@@ -99,18 +102,37 @@ export default function AdminContentPage() {
   }, [load]);
 
   async function save() {
+    // send only edited keys: fewer DB writes, so the request stays well inside Vercel's time limit
+    const updates = Object.fromEntries(Object.entries(values).filter(([k, v]) => v !== original[k]));
+    if (Object.keys(updates).length === 0) {
+      setSaveError("");
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+      return;
+    }
     setSaving(true);
     setSaved(false);
+    setSaveError("");
     try {
       const res = await fetch("/api/content", {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ updates: values }),
+        body: JSON.stringify({ updates }),
       });
-      if (res.ok) {
-        setSaved(true);
-        setTimeout(() => setSaved(false), 2500);
+      const data = await res.json().catch(() => null);
+      if (!res.ok) {
+        setSaveError(
+          res.status === 401
+            ? "Your session expired — log in again, then Save. Your changes are still on this page."
+            : data?.error || `Save failed (${res.status}). Try again.`
+        );
+        return;
       }
+      setOriginal(data?.content ?? values);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2500);
+    } catch {
+      setSaveError("Network error — nothing was saved. Check your connection and Save again.");
     } finally {
       setSaving(false);
     }
@@ -122,7 +144,7 @@ export default function AdminContentPage() {
 
   return (
     <div>
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
+      <div className="sticky top-[64px] z-20 lg:top-0 mb-8 flex flex-wrap items-center justify-between gap-4 bg-ink/90 py-3 backdrop-blur-md">
         <div>
           <h1 className="font-display text-3xl tracking-wide text-white">SITE CONTENT</h1>
           <p className="mt-1 text-sm text-zinc-500">Homepage hero, stats, showreel, about text and social links.</p>
@@ -136,6 +158,16 @@ export default function AdminContentPage() {
           {saving ? <Loader2 size={16} className="animate-spin" /> : <Save size={16} />}
           {saved ? "Saved!" : "Save Changes"}
         </button>
+        {!saving && !saveError && Object.entries(values).some(([k, v]) => v !== original[k]) && (
+          <p className="w-full rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-sm text-amber-300">
+            You have unsaved changes — press Save Changes to put them on the live site.
+          </p>
+        )}
+        {saveError && (
+          <p role="alert" className="w-full rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-2.5 text-sm text-red-300">
+            {saveError}
+          </p>
+        )}
       </div>
 
       <div className="space-y-6">
