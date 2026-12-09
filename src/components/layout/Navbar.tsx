@@ -76,7 +76,7 @@ export default function Navbar() {
               <Link
                 href={link.href}
                 className={cn(
-                  "relative rounded-full px-4 py-2 text-sm font-medium transition-colors",
+                  "relative rounded-full px-3 py-2 text-sm font-medium transition-colors",
                   isActive(link.href) ? "text-white" : "text-zinc-400 hover:text-white"
                 )}
               >
@@ -122,7 +122,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/contact"
-            className="hidden whitespace-nowrap rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-2.5 text-sm font-semibold text-onbrand shadow-glow transition hover:shadow-glow-lg hover:brightness-110 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-5 py-2.5 text-sm font-semibold text-onbrand shadow-glow transition hover:shadow-glow-lg hover:brightness-110 sm:inline-flex"
           >
             {t("nav.hire")}
           </Link>
