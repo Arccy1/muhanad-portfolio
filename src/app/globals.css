@@ -514,3 +514,67 @@ html.light .cine-bg__vignette { background: radial-gradient(ellipse at 50% 42%, 
 /* Page loader failsafe: if JS never hydrates, never leave the site covered. */
 .page-loader { animation: page-loader-failsafe 0.4s ease 6s forwards; }
 @keyframes page-loader-failsafe { to { opacity: 0; visibility: hidden; } }
+
+/* ============ Home section deck (full-screen slides + 3D circuit board) ============ */
+html.deck-mode,
+html.deck-mode body { height: 100%; overflow: hidden; }
+html.deck-mode main + footer,
+html.deck-mode .scroll-progress { display: none; }
+
+.deck-slide { position: fixed; inset: 0; z-index: 5; visibility: hidden; pointer-events: none; transform: translate3d(100vw, 0, 0); }
+.deck-slide.is-in,
+.deck-slide.is-out { visibility: visible; will-change: transform, opacity; }
+.deck-slide.is-in { pointer-events: auto; animation: deck-enter 1.1s cubic-bezier(.16, 1, .3, 1) .4s both; }
+.deck-slide.is-out { animation: deck-exit .7s cubic-bezier(.7, 0, .84, 0) both; }
+@keyframes deck-enter { from { opacity: 0; transform: translate3d(var(--from), 0, 0); } to { opacity: 1; transform: translate3d(0, 0, 0); } }
+@keyframes deck-exit { from { opacity: 1; transform: translate3d(0, 0, 0); } to { opacity: 0; transform: translate3d(var(--to), 0, 0); } }
+.deck-scroll { height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.deck-scroll::-webkit-scrollbar { display: none; }
+.deck-inner { min-height: 100%; display: flex; flex-direction: column; justify-content: center; }
+
+/* board: traces are painted once into a canvas, so the camera only moves a finished picture */
+.deck-scene { position: fixed; inset: 0; z-index: 1; overflow: hidden; perspective: 1400px; perspective-origin: 50% 40%; pointer-events: none; }
+.deck-board { position: absolute; left: 50%; top: 55%; width: 2400px; height: 2400px; margin: -1200px 0 0 -1200px;
+  transform-style: preserve-3d; will-change: transform; transition: transform 1.4s cubic-bezier(.76, 0, .24, 1), opacity 1s ease; }
+.deck-board canvas,
+.deck-board svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.deck-board svg { will-change: transform; }
+.deck-pulse { fill: none; stroke: #dbeafe; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 40 1600; animation: deck-run 3.2s linear infinite; }
+.deck-pulse--halo { stroke: #60a5fa; stroke-width: 14; opacity: .35; }
+@keyframes deck-run { to { stroke-dashoffset: -1640; } }
+.deck-scene.is-moving .deck-pulse { animation-play-state: paused; }
+.deck-floor-glow { position: absolute; left: 50%; top: 50%; width: 1000px; height: 1000px; margin: -500px 0 0 -500px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(59,130,246,.32), rgba(59,130,246,.08) 40%, transparent 65%); }
+.deck-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 55%, transparent 35%, rgba(4,7,14,.85) 80%); }
+.deck-chip { position: absolute; left: 50%; top: 50%; width: 300px; height: 300px; margin: -150px 0 0 -150px; transform-style: preserve-3d; }
+.deck-face { position: absolute; backface-visibility: hidden; }
+.deck-top { inset: 0; transform: translateZ(64px); border-radius: 6px;
+  background: linear-gradient(140deg, #111a2c 0%, #070c17 60%, #0b1322 100%);
+  box-shadow: inset 0 0 0 1px rgba(147,197,253,.18), inset 0 0 50px rgba(59,130,246,.12); }
+.deck-top::after { content: ""; position: absolute; inset: 14px; border-radius: 3px; border: 1px solid rgba(147,197,253,.08);
+  background: repeating-linear-gradient(0deg, rgba(255,255,255,.015) 0 2px, transparent 2px 6px); }
+.deck-side { left: 0; top: 0; width: 300px; height: 64px; background-image: var(--pix); background-size: 64px 64px; box-shadow: 0 0 36px rgba(59,130,246,.8); }
+.deck-s1 { transform: translateY(300px) rotateX(-90deg); transform-origin: top; }
+.deck-s2 { transform: rotateX(90deg); transform-origin: top; }
+.deck-s3 { transform: rotateY(-90deg) rotateZ(90deg); transform-origin: top left; }
+.deck-s4 { transform: translateX(300px) rotateY(90deg) rotateZ(-90deg) translateX(-300px); transform-origin: top right; }
+
+/* pager (right edge) + running number */
+.deck-pager { position: fixed; right: 20px; top: 50%; z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 18px; transform: translateY(-50%); }
+.deck-pager::before { content: ""; position: absolute; right: -8px; top: 0; bottom: 0; width: 1px; background: rgba(59,130,246,.35); }
+.deck-dot { position: absolute; right: -11px; width: 7px; height: 7px; border-radius: 50%; background: #3B82F6; box-shadow: 0 0 10px #3B82F6; transition: top .9s cubic-bezier(.76, 0, .24, 1); }
+.deck-pill { min-width: 34px; padding: 4px 9px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; background: rgba(4,7,14,.6);
+  font-size: 12px; line-height: 1.2; text-align: center; color: #a1a1aa; transition: all .5s cubic-bezier(.76, 0, .24, 1); }
+.deck-pill:hover { color: #fff; }
+.deck-pill.is-on { padding: 4px 14px; border-color: #3B82F6; color: #fff; box-shadow: 0 0 12px rgba(59,130,246,.45); }
+.deck-noise { position: fixed; right: 24px; bottom: 18px; z-index: 40; font-size: 13px; letter-spacing: .1em; color: #52525b; pointer-events: none; }
+@media (max-width: 640px) {
+  .deck-pager { right: 12px; gap: 14px; }
+  .deck-pill { font-size: 10px; min-width: 28px; padding: 3px 6px; }
+  .deck-noise { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .deck-slide.is-in, .deck-slide.is-out { animation-duration: .01s; animation-delay: 0s; }
+  .deck-board { transition: none; }
+  .deck-pulse { animation: none; }
+}

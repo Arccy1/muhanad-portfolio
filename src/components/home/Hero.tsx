@@ -35,8 +35,6 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
       ) : null}
 
       {/* Backdrop layers */}
-      <div aria-hidden className="absolute inset-0 bg-ink/70" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink via-transparent to-ink" />
       <div
         aria-hidden
         className="absolute -top-40 left-1/2 h-[560px] w-[900px] -translate-x-1/2 rounded-full bg-brand-600/20 blur-[160px]"
@@ -48,15 +46,9 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
       <Particles className="absolute inset-0 h-full w-full" />
       <Spotlight />
 
-      {/* Giant watermark */}
-      <span
-        aria-hidden
-        className="text-stroke pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[6.6rem] leading-none opacity-40 xl:block"
-      >
-        2026
-      </span>
-
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-36 sm:px-8 lg:pb-32">
+        {/* content sits on the right; the 3D chip of the home deck sits on the left */}
+        <div className="lg:ml-auto lg:w-[56%]">
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -120,6 +112,7 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
             Contact Me
           </GlowButton>
         </motion.div>
+        </div>
       </div>
 
       {/* Scroll indicator */}
