@@ -12,7 +12,7 @@ const ACCENTS = [
   { value: "rose", label: "Rose" },
 ];
 
-const GROUPS: { title: string; fields: { key: string; label: string; type?: "text" | "textarea" | "image" | "select"; options?: { value: string; label: string }[] }[] }[] = [
+const GROUPS: { title: string; fields: { key: string; label: string; type?: "text" | "textarea" | "image" | "video" | "select"; options?: { value: string; label: string }[] }[] }[] = [
   {
     title: "Hero (homepage)",
     fields: [
@@ -20,7 +20,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
       { key: "hero.heading", label: "Heading" },
       { key: "hero.subheading", label: "Subheading" },
       { key: "hero.description", label: "Description", type: "textarea" },
-      { key: "hero.videoUrl", label: "Background video URL (optional)" },
+      { key: "hero.videoUrl", label: "Background video (optional)", type: "video" },
     ],
   },
   {
@@ -37,7 +37,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
     fields: [
       { key: "showreel.title", label: "Title" },
       { key: "showreel.description", label: "Description", type: "textarea" },
-      { key: "showreel.videoUrl", label: "Showreel video URL" },
+      { key: "showreel.videoUrl", label: "Showreel video", type: "video" },
     ],
   },
   {
@@ -146,13 +146,17 @@ export default function AdminContentPage() {
               {group.fields.map((field) => (
                 <div
                   key={field.key}
-                  className={field.type === "textarea" || field.type === "image" ? "sm:col-span-2" : ""}
+                  className={field.type === "textarea" || field.type === "image" || field.type === "video" ? "sm:col-span-2" : ""}
                 >
-                  {field.type === "image" ? (
+                  {field.type === "image" || field.type === "video" ? (
                     <ImageUpload
                       label={field.label}
                       value={values[field.key] ?? ""}
                       onChange={(url) => setValues((prev) => ({ ...prev, [field.key]: url }))}
+                      {...(field.type === "video" && {
+                        accept: "video/*",
+                        hint: "Upload MP4/WebM (max 50 MB) or paste a link, then press Save Changes.",
+                      })}
                     />
                   ) : (
                     <>

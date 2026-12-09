@@ -42,7 +42,9 @@ export default function ImageUpload({ value, onChange, label, accept = "image/*"
           className="flex h-24 w-40 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-dashed border-white/15 bg-white/[0.02] transition hover:border-brand-500/60 disabled:opacity-60"
           aria-label={`Upload ${label}`}
         >
-          {value ? (
+          {uploading ? (
+            <Loader2 size={22} className="animate-spin text-brand-500" />
+          ) : value ? (
             isVideo ? (
               <span className="flex flex-col items-center gap-1.5 text-brand-400">
                 <FileVideo size={22} />
@@ -52,8 +54,6 @@ export default function ImageUpload({ value, onChange, label, accept = "image/*"
               // eslint-disable-next-line @next/next/no-img-element
               <img src={value} alt="" className="h-full w-full object-cover" />
             )
-          ) : uploading ? (
-            <Loader2 size={22} className="animate-spin text-brand-500" />
           ) : (
             <span className="flex flex-col items-center gap-1.5 text-zinc-600">
               <ImagePlus size={22} />
@@ -66,7 +66,7 @@ export default function ImageUpload({ value, onChange, label, accept = "image/*"
             type="text"
             value={value}
             onChange={(e) => onChange(e.target.value)}
-            placeholder="…or paste an image URL"
+            placeholder={isVideo ? "…or paste a video link" : "…or paste an image URL"}
             className="w-full rounded-xl border border-white/10 bg-white/[0.03] px-3.5 py-2.5 text-xs text-white placeholder:text-zinc-600 outline-none transition focus:border-brand-500/60"
           />
           {hint && <p className="mt-1.5 text-[11px] text-zinc-600">{hint}</p>}
