@@ -65,7 +65,7 @@ export default function ProjectCard({ project, className }: Props) {
       </div>
 
       <div className="relative p-5">
-        <h3 className="font-display text-xl tracking-wide text-white transition-colors group-hover:text-brand-400">
+        <h3 className="font-display text-base tracking-wide text-white transition-colors group-hover:text-brand-400">
           {project.title}
         </h3>
         <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-zinc-500">

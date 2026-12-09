@@ -186,7 +186,7 @@ export default function AdminCvPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-3 font-display text-3xl tracking-wide text-white">
+          <h1 className="flex items-center gap-3 font-display text-xl tracking-wide text-white">
             <FileText size={24} className="text-brand-500" /> CV EDITOR
           </h1>
           <p className="mt-1 text-sm text-zinc-500">
@@ -227,7 +227,7 @@ export default function AdminCvPage() {
             {drafts.map((draft, i) => (
               <div key={draft.id ?? `new-${i}`} className="glass rounded-2xl p-5">
                 <div className="mb-4 flex items-center justify-between">
-                  <span className="font-display text-lg tracking-wide text-white">
+                  <span className="font-display text-base tracking-wide text-white">
                     {draft.role || "New entry"}
                   </span>
                   <div className="flex items-center gap-1.5">

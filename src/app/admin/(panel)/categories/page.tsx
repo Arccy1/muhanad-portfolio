@@ -67,7 +67,7 @@ export default function AdminCategoriesPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white">CATEGORIES</h1>
+          <h1 className="font-display text-xl tracking-wide text-white">CATEGORIES</h1>
           <p className="mt-1 text-sm text-zinc-500">The filters visitors use to browse your portfolio.</p>
         </div>
         {!form && (
@@ -138,7 +138,7 @@ export default function AdminCategoriesPage() {
             <div key={cat.id} className="group rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition hover:border-brand-500/40">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h3 className="font-display text-xl tracking-wide text-white">{cat.name}</h3>
+                  <h3 className="font-display text-base tracking-wide text-white">{cat.name}</h3>
                   <p className="mt-0.5 text-xs text-zinc-600">/{cat.slug}</p>
                 </div>
                 <div className="flex gap-2">

@@ -19,7 +19,7 @@ export default function SoftwareMarquee() {
       <div className="flex w-max animate-marquee items-center gap-10 pl-10">
         {row.map((tool, i) => (
           <span key={`${tool}-${i}`} className="flex items-center gap-10">
-            <span className="whitespace-nowrap font-display text-2xl tracking-[0.15em] text-zinc-600 transition-colors hover:text-brand-400">
+            <span className="whitespace-nowrap font-display text-lg tracking-[0.15em] text-zinc-600 transition-colors hover:text-brand-400">
               {tool.toUpperCase()}
             </span>
             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-brand-600/70 shadow-glow-sm" />

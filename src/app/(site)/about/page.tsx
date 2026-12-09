@@ -90,7 +90,7 @@ export default async function AboutPage() {
                 <div className="glass absolute -bottom-5 -right-4 flex items-center gap-3 rounded-2xl px-5 py-3.5">
                   <Award className="text-brand-500" size={22} />
                   <div>
-                    <p className="font-display text-lg leading-none text-white">
+                    <p className="font-display text-base leading-none text-white">
                       {content["stats.years"]} YEARS
                     </p>
                     <p className="mt-1 text-[10px] uppercase tracking-[0.25em] text-zinc-500">In the timeline</p>
@@ -117,7 +117,7 @@ export default async function AboutPage() {
                 <div className="mt-9 grid grid-cols-2 gap-4 sm:grid-cols-4">
                   {stats.map((s) => (
                     <div key={s.label} className="glass rounded-2xl p-4 text-center">
-                      <p className="heading-display text-3xl text-brand-400">{s.value}</p>
+                      <p className="heading-display text-xl text-brand-400">{s.value}</p>
                       <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-zinc-500">{s.label}</p>
                     </div>
                   ))}
@@ -180,7 +180,7 @@ export default async function AboutPage() {
                     className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-brand-600/10 blur-2xl transition group-hover:bg-brand-600/30"
                   />
                   <Film className="text-brand-500" size={20} />
-                  <h3 className="mt-4 font-display text-xl tracking-wide text-white">{tool.name}</h3>
+                  <h3 className="mt-4 font-display text-base tracking-wide text-white">{tool.name}</h3>
                   <p className="mt-2 text-xs leading-relaxed text-zinc-500">{tool.use}</p>
                 </div>
               </Reveal>
@@ -206,7 +206,7 @@ export default async function AboutPage() {
               {PROCESS.map((step, i) => (
                 <Reveal key={step.title} delay={0.08 * i}>
                   <div className="relative flex gap-6 rounded-2xl border border-white/8 bg-white/[0.02] p-6 transition hover:border-brand-500/40">
-                    <span className="heading-display text-5xl text-brand-500/70">0{i + 1}</span>
+                    <span className="heading-display text-3xl text-brand-500/70">0{i + 1}</span>
                     <div>
                       <h3 className="font-semibold text-white">{step.title}</h3>
                       <p className="mt-1.5 text-sm leading-relaxed text-zinc-500">{step.description}</p>

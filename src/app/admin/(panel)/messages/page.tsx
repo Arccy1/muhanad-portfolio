@@ -57,7 +57,7 @@ export default function AdminMessagesPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white">MESSAGES</h1>
+          <h1 className="font-display text-xl tracking-wide text-white">MESSAGES</h1>
           <p className="mt-1 text-sm text-zinc-500">
             {messages.length} total · {unreadCount > 0 ? <span className="text-brand-400">{unreadCount} unread</span> : "all read"}
           </p>
@@ -78,7 +78,7 @@ export default function AdminMessagesPage() {
       ) : messages.length === 0 ? (
         <div className="glass flex flex-col items-center rounded-2xl py-20 text-center">
           <MailOpen size={38} className="text-zinc-600" />
-          <p className="mt-4 font-display text-2xl tracking-wide text-zinc-300">INBOX ZERO</p>
+          <p className="mt-4 font-display text-lg tracking-wide text-zinc-300">INBOX ZERO</p>
           <p className="mt-2 text-sm text-zinc-500">New contact form submissions will appear here.</p>
         </div>
       ) : (

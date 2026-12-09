@@ -13,12 +13,12 @@ export default function CTABand({ heading, subtext }: Props) {
       />
       <span
         aria-hidden
-        className="text-stroke-red pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[13rem] opacity-20 lg:block"
+        className="text-stroke-red pointer-events-none absolute left-1/2 top-1/2 hidden -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-display text-[7.8rem] opacity-20 lg:block"
       >
         CREATE
       </span>
       <Reveal className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
-        <h2 className="heading-display text-5xl text-white sm:text-6xl lg:text-7xl">
+        <h2 className="heading-display text-3xl text-white sm:text-4xl lg:text-5xl">
           {heading.split(" ").slice(0, -2).join(" ")}{" "}
           <span className="text-gradient">{heading.split(" ").slice(-2).join(" ")}</span>
         </h2>

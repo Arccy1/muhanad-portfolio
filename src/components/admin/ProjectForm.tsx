@@ -204,7 +204,7 @@ export default function ProjectForm({ categories, initial, saving, error, onSave
           <div className="space-y-3">
             {v.process.map((step, i) => (
               <div key={i} className="flex items-start gap-3 rounded-xl border border-white/8 bg-white/[0.02] p-3.5">
-                <span className="mt-2.5 font-display text-xl text-brand-500/70">0{i + 1}</span>
+                <span className="mt-2.5 font-display text-base text-brand-500/70">0{i + 1}</span>
                 <div className="grid flex-1 gap-2">
                   <input
                     className={inputCls}

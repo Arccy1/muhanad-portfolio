@@ -65,7 +65,7 @@ export default function RateForm({ token, projectName }: Props) {
             >
               <CheckCircle2 size={64} className="text-brand-500" />
             </motion.div>
-            <h1 className="mt-6 font-display text-3xl tracking-wide text-white">THANK YOU!</h1>
+            <h1 className="mt-6 font-display text-xl tracking-wide text-white">THANK YOU!</h1>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
               Your review was submitted{projectName ? ` for "${projectName}"` : ""}. It means a
               lot — clients like you make this work possible.
@@ -89,7 +89,7 @@ export default function RateForm({ token, projectName }: Props) {
               <p className="text-xs font-semibold uppercase tracking-[0.3em] text-brand-400">
                 Client review
               </p>
-              <h1 className="mt-3 font-display text-3xl tracking-wide text-white sm:text-4xl">
+              <h1 className="mt-3 font-display text-xl tracking-wide text-white sm:text-2xl">
                 HOW DID I DO?
               </h1>
               {projectName && (

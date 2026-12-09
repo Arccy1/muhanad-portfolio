@@ -94,7 +94,7 @@ export default async function ProjectPage({ params }: Props) {
                 </span>
               ))}
             </div>
-            <h1 className="heading-display mt-6 max-w-4xl text-5xl text-white sm:text-6xl lg:text-7xl">
+            <h1 className="heading-display mt-6 max-w-4xl text-3xl text-white sm:text-4xl lg:text-5xl">
               {project.title}
             </h1>
             <p className="mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
@@ -114,7 +114,7 @@ export default async function ProjectPage({ params }: Props) {
                 ) : null}
                 <div className="relative z-10 text-center">
                   <Clapperboard size={40} className="mx-auto text-brand-500" />
-                  <p className="mt-4 font-display text-2xl tracking-wide text-white">PRIVATE LINK AVAILABLE ON REQUEST</p>
+                  <p className="mt-4 font-display text-lg tracking-wide text-white">PRIVATE LINK AVAILABLE ON REQUEST</p>
                   <p className="mt-2 text-sm text-zinc-500">Client NDA — full video shared during project discussions.</p>
                 </div>
               </div>
@@ -124,20 +124,20 @@ export default async function ProjectPage({ params }: Props) {
           {/* Meta + description */}
           <div className="mt-14 grid gap-10 lg:grid-cols-[1fr_340px]">
             <Reveal>
-              <h2 className="heading-display text-3xl text-white">
+              <h2 className="heading-display text-xl text-white">
                 ABOUT THE <span className="text-gradient">PROJECT</span>
               </h2>
               <p className="mt-5 leading-relaxed text-zinc-400">{project.description}</p>
 
               {project.process.length > 0 && (
                 <div className="mt-12">
-                  <h2 className="heading-display text-3xl text-white">
+                  <h2 className="heading-display text-xl text-white">
                     EDITING <span className="text-gradient">PROCESS</span>
                   </h2>
                   <ol className="mt-7 space-y-6">
                     {project.process.map((step, i) => (
                       <li key={i} className="relative flex gap-5 rounded-2xl border border-white/8 bg-white/[0.02] p-5 transition hover:border-brand-500/40">
-                        <span className="heading-display text-4xl text-brand-500/80">0{i + 1}</span>
+                        <span className="heading-display text-2xl text-brand-500/80">0{i + 1}</span>
                         <div>
                           <h3 className="font-semibold text-white">{step.title}</h3>
                           <p className="mt-1.5 text-sm leading-relaxed text-zinc-500">{step.description}</p>
@@ -157,7 +157,7 @@ export default async function ProjectPage({ params }: Props) {
                     <div className="grid gap-4 sm:grid-cols-3">
                       {project.results.map((r, i) => (
                         <div key={i} className="glass rounded-2xl p-5 text-center">
-                          <p className="font-display text-3xl text-brand-400">{r.value}</p>
+                          <p className="font-display text-xl text-brand-400">{r.value}</p>
                           <p className="mt-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{r.label}</p>
                         </div>
                       ))}
@@ -315,7 +315,7 @@ function SiblingCard({
       }`}
     >
       <span className="text-[10px] font-semibold uppercase tracking-[0.3em] text-zinc-500">{label}</span>
-      <span className="mt-2 font-display text-2xl tracking-wide text-white transition group-hover:text-brand-400">
+      <span className="mt-2 font-display text-lg tracking-wide text-white transition group-hover:text-brand-400">
         {project.title}
       </span>
       {project.category && <span className="mt-1 text-xs text-zinc-500">{project.category.name}</span>}

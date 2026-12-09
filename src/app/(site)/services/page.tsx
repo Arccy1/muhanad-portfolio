@@ -48,7 +48,7 @@ function ServiceCard({ service, index }: { service: ServiceDTO; index: number })
       >
         <span
           aria-hidden
-          className="text-stroke absolute -right-2 -top-5 select-none font-display text-7xl opacity-60 transition group-hover:opacity-100"
+          className="text-stroke absolute -right-2 -top-5 select-none font-display text-5xl opacity-60 transition group-hover:opacity-100"
         >
           {num}
         </span>
@@ -59,7 +59,7 @@ function ServiceCard({ service, index }: { service: ServiceDTO; index: number })
         <span className="relative flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-600/10 text-brand-400 transition duration-300 group-hover:bg-brand-600 group-hover:text-onbrand group-hover:shadow-glow">
           <Icon size={26} />
         </span>
-        <h3 className="relative mt-6 font-display text-2xl tracking-wide text-white">{service.title}</h3>
+        <h3 className="relative mt-6 font-display text-lg tracking-wide text-white">{service.title}</h3>
         <p className="relative mt-3 text-sm leading-relaxed text-zinc-500">{service.description}</p>
         <span className="relative mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-brand-400">
           Get a quote

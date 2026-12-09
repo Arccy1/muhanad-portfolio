@@ -160,7 +160,7 @@ export default function StartWizard() {
             <motion.div initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.1 }}>
               <CheckCircle2 size={64} className="text-brand-500" />
             </motion.div>
-            <h2 className="mt-6 font-display text-3xl tracking-wide text-white">PROJECT SENT</h2>
+            <h2 className="mt-6 font-display text-xl tracking-wide text-white">PROJECT SENT</h2>
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-zinc-400">
               Thanks {name.split(" ")[0]} — everything landed safely, including your attachments.
               Expect a reply within 24 hours.

@@ -79,10 +79,10 @@ export default async function CvPage() {
           <div className="rounded-2xl border border-black/10 bg-[#ffffff] p-7 text-[#18181b] shadow-card sm:p-10 lg:p-12">
             {/* Header */}
             <header>
-              <h1 className="font-display text-4xl uppercase tracking-wide sm:text-5xl">
+              <h1 className="font-display text-2xl uppercase tracking-wide sm:text-3xl">
                 Muhanad Wael El-Mahdy
               </h1>
-              <p className="mt-1 font-display text-lg uppercase tracking-[0.3em] text-brand-600">
+              <p className="mt-1 font-display text-base uppercase tracking-[0.3em] text-brand-600">
                 Video Editor &amp; Motion Designer
               </p>
               <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-[#52525b]">
@@ -99,7 +99,7 @@ export default async function CvPage() {
             <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
               {stats.map((s) => (
                 <div key={s.label} className="rounded-xl border border-black/10 bg-[#fafafa] px-3 py-3 text-center">
-                  <p className="font-display text-2xl text-brand-600">{s.value}</p>
+                  <p className="font-display text-lg text-brand-600">{s.value}</p>
                   <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#71717a]">{s.label}</p>
                 </div>
               ))}
@@ -216,7 +216,7 @@ export default async function CvPage() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="mt-8">
-      <h2 className="mb-3 flex items-center gap-2 font-display text-lg uppercase tracking-[0.2em] text-[#18181b]">
+      <h2 className="mb-3 flex items-center gap-2 font-display text-base uppercase tracking-[0.2em] text-[#18181b]">
         <span className="h-4 w-1 rounded bg-brand-600" />
         {title}
       </h2>

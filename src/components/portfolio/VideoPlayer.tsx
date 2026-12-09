@@ -41,7 +41,7 @@ export default function VideoPlayer({ src, poster, title, className }: Props) {
         failed ? (
           <div className="flex h-full w-full flex-col items-center justify-center gap-4 p-8 text-center">
             <AlertTriangle size={40} className="text-brand-400" />
-            <p className="font-display text-2xl tracking-wide text-white">VIDEO CAN&apos;T BE PLAYED</p>
+            <p className="font-display text-lg tracking-wide text-white">VIDEO CAN&apos;T BE PLAYED</p>
             <p className="max-w-md text-sm leading-relaxed text-zinc-400">
               This video format isn&apos;t supported by your browser, or the file moved.
               Try a different browser, or contact me and I&apos;ll send the file directly.

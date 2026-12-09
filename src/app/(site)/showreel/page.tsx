@@ -33,7 +33,7 @@ export default async function ShowreelPage() {
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
             <p className="section-kicker justify-center">Showreel 2026</p>
-            <h1 className="heading-display mt-5 text-6xl text-white sm:text-7xl lg:text-8xl">
+            <h1 className="heading-display mt-5 text-4xl text-white sm:text-5xl lg:text-6xl">
               MY <span className="text-gradient">SHOWREEL</span>
             </h1>
             <p className="mt-6 text-lg leading-relaxed text-zinc-400">{content["showreel.description"]}</p>
@@ -72,7 +72,7 @@ export default async function ShowreelPage() {
       {featured.length > 0 && (
         <section className="mx-auto max-w-7xl px-5 pb-24 sm:px-8 lg:pb-32">
           <Reveal>
-            <h2 className="heading-display text-3xl text-white sm:text-4xl">
+            <h2 className="heading-display text-xl text-white sm:text-2xl">
               FROM THE <span className="text-gradient">REEL</span>
             </h2>
           </Reveal>

@@ -41,7 +41,7 @@ export default function TestimonialsCarousel({ testimonials }: { testimonials: T
       />
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
         <p className="section-kicker justify-center">Testimonials</p>
-        <h2 className="heading-display mt-4 text-4xl text-white sm:text-5xl lg:text-6xl">
+        <h2 className="heading-display mt-4 text-2xl text-white sm:text-3xl lg:text-4xl">
           WHAT CLIENTS <span className="text-gradient">SAY</span>
         </h2>
 
@@ -79,7 +79,7 @@ export default function TestimonialsCarousel({ testimonials }: { testimonials: T
                     loading="lazy"
                   />
                 ) : (
-                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-600/20 font-display text-xl text-brand-400">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-600/20 font-display text-base text-brand-400">
                     {current.name.charAt(0)}
                   </span>
                 )}

@@ -54,11 +54,11 @@ export default function AdminLoginPage() {
         className="glass relative w-full max-w-md rounded-3xl p-8 sm:p-10"
       >
         <div className="flex items-center gap-3">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-500/50 bg-brand-600/10 font-display text-2xl text-brand-500 shadow-glow-sm">
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-500/50 bg-brand-600/10 font-display text-lg text-brand-500 shadow-glow-sm">
             M
           </span>
           <div>
-            <h1 className="font-display text-2xl tracking-wide text-white">ADMIN PANEL</h1>
+            <h1 className="font-display text-lg tracking-wide text-white">ADMIN PANEL</h1>
             <p className="text-[10px] uppercase tracking-[0.3em] text-brand-400">Muhanad Wael El-Mahdy</p>
           </div>
         </div>

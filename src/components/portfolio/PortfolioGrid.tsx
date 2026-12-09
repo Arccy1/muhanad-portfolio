@@ -103,7 +103,7 @@ export default function PortfolioGrid({ projects, categories }: Props) {
       ) : (
         <div className="glass flex flex-col items-center rounded-2xl py-20 text-center">
           <FolderOpen size={40} className="text-zinc-600" />
-          <p className="mt-4 font-display text-2xl tracking-wide text-zinc-300">NO PROJECTS FOUND</p>
+          <p className="mt-4 font-display text-lg tracking-wide text-zinc-300">NO PROJECTS FOUND</p>
           <p className="mt-2 max-w-sm text-sm text-zinc-500">
             {projects.length > 0
               ? "Try a different search or category."

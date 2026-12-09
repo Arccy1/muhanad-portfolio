@@ -77,7 +77,7 @@ export default function AdminTestimonialsPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white">TESTIMONIALS</h1>
+          <h1 className="font-display text-xl tracking-wide text-white">TESTIMONIALS</h1>
           <p className="mt-1 text-sm text-zinc-500">What clients say — shown in the homepage carousel.</p>
         </div>
         {!form && (
@@ -169,7 +169,7 @@ export default function AdminTestimonialsPage() {
                     // eslint-disable-next-line @next/next/no-img-element
                     <img src={t.avatarUrl} alt="" className="h-12 w-12 rounded-full border border-white/10 object-cover" />
                   ) : (
-                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600/20 font-display text-lg text-brand-400">
+                    <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-600/20 font-display text-base text-brand-400">
                       {t.name.charAt(0)}
                     </span>
                   )}

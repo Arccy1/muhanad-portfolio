@@ -4,7 +4,7 @@ export default function Loading() {
       <div className="relative h-16 w-16">
         <div className="absolute inset-0 rounded-full border-2 border-white/10" />
         <div className="absolute inset-0 animate-spin rounded-full border-2 border-transparent border-t-brand-500" />
-        <div className="absolute inset-0 flex items-center justify-center font-display text-xl text-brand-500">
+        <div className="absolute inset-0 flex items-center justify-center font-display text-base text-brand-500">
           MWM
         </div>
       </div>

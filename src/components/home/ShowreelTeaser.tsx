@@ -22,7 +22,7 @@ export default function ShowreelTeaser({ title, description, videoUrl, poster }:
       <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="section-kicker justify-center">Showreel</p>
-          <h2 className="heading-display mt-4 text-4xl text-white sm:text-5xl lg:text-6xl">{title}</h2>
+          <h2 className="heading-display mt-4 text-2xl text-white sm:text-3xl lg:text-4xl">{title}</h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400">{description}</p>
         </Reveal>
 

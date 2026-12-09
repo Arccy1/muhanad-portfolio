@@ -102,11 +102,11 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
       >
         <div className="flex h-full flex-col">
           <Link href="/admin" className="flex h-[72px] items-center gap-3 border-b border-white/5 px-6">
-            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-500/50 bg-brand-600/10 font-display text-xl text-brand-500">
+            <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-brand-500/50 bg-brand-600/10 font-display text-base text-brand-500">
               M
             </span>
             <span className="leading-tight">
-              <span className="block font-display text-lg tracking-wider text-white">ADMIN PANEL</span>
+              <span className="block font-display text-base tracking-wider text-white">ADMIN PANEL</span>
               <span className="block text-[9px] uppercase tracking-[0.3em] text-brand-400">Muhanad El-Mahdy</span>
             </span>
           </Link>
@@ -187,7 +187,7 @@ export default function AdminPanelLayout({ children }: { children: React.ReactNo
         >
           <Menu size={20} />
         </button>
-        <span className="font-display text-lg tracking-wider text-white">ADMIN</span>
+        <span className="font-display text-base tracking-wider text-white">ADMIN</span>
         <button
           type="button"
           onClick={logout}

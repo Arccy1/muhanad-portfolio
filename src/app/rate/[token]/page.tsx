@@ -35,7 +35,7 @@ export default async function RatePage({ params }: Props) {
       <div className="relative w-full max-w-xl">
         {!rating ? (
           <div className="glass rounded-3xl p-10 text-center">
-            <h1 className="font-display text-3xl tracking-wide text-white">LINK NOT VALID</h1>
+            <h1 className="font-display text-xl tracking-wide text-white">LINK NOT VALID</h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               This review link doesn&apos;t exist or was removed. Please ask Muhanad for a
               fresh link.
@@ -49,7 +49,7 @@ export default async function RatePage({ params }: Props) {
           </div>
         ) : rating.rating > 0 ? (
           <div className="glass rounded-3xl p-10 text-center">
-            <h1 className="font-display text-3xl tracking-wide text-white">THANK YOU!</h1>
+            <h1 className="font-display text-xl tracking-wide text-white">THANK YOU!</h1>
             <p className="mt-3 text-sm leading-relaxed text-zinc-400">
               You already submitted a review for this project
               {rating.projectName ? ` (${rating.projectName})` : ""}. It means a lot!

@@ -6,7 +6,7 @@ import CopyEmail from "@/components/contact/CopyEmail";
 import WhatsAppLink from "@/components/contact/WhatsAppLink";
 
 const linkCls =
-  "mt-2 block truncate font-display text-2xl tracking-wide text-white after:absolute after:inset-0 after:rounded-3xl sm:text-[1.7rem]";
+  "mt-2 block truncate font-display text-lg tracking-wide text-white after:absolute after:inset-0 after:rounded-3xl sm:text-[1.02rem]";
 import { getSiteContent, getSocials } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -76,7 +76,7 @@ export default async function ContactPage() {
       />
       <span
         aria-hidden
-        className="text-stroke pointer-events-none absolute -right-8 top-24 hidden select-none font-display text-[10rem] leading-none opacity-30 xl:block"
+        className="text-stroke pointer-events-none absolute -right-8 top-24 hidden select-none font-display text-[6rem] leading-none opacity-30 xl:block"
       >
         LET'S TALK
       </span>
@@ -84,7 +84,7 @@ export default async function ContactPage() {
       <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
         <Reveal className="max-w-2xl">
           <p className="section-kicker">Contact</p>
-          <h1 className="heading-display mt-5 text-5xl text-white sm:text-6xl lg:text-7xl">
+          <h1 className="heading-display mt-5 text-3xl text-white sm:text-4xl lg:text-5xl">
             LET&apos;S CREATE <span className="text-gradient">SOMETHING GREAT</span>
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-zinc-400">{content["cta.subtext"]}</p>

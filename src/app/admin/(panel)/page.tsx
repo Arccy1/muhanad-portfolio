@@ -108,7 +108,7 @@ export default function AdminDashboardPage() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="font-display text-3xl tracking-wide text-white">DASHBOARD</h1>
+        <h1 className="font-display text-xl tracking-wide text-white">DASHBOARD</h1>
         <p className="mt-1 text-sm text-zinc-500">Welcome back — here&apos;s the state of the portfolio.</p>
       </div>
 
@@ -127,7 +127,7 @@ export default function AdminDashboardPage() {
               <card.icon size={20} className={card.accent ? "text-brand-400" : "text-zinc-500"} />
               <ArrowRight size={15} className="text-zinc-700 transition group-hover:translate-x-0.5 group-hover:text-brand-400" />
             </div>
-            <p className="mt-5 font-display text-4xl text-white">{card.value ?? "—"}</p>
+            <p className="mt-5 font-display text-2xl text-white">{card.value ?? "—"}</p>
             <p className="mt-1 text-xs uppercase tracking-[0.2em] text-zinc-500">{card.label}</p>
           </Link>
         ))}
@@ -208,11 +208,11 @@ export default function AdminDashboardPage() {
           <div className="mt-5 grid gap-4 sm:grid-cols-[1fr_1.4fr]">
             <div className="grid grid-cols-2 gap-4">
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4 text-center">
-                <p className="font-display text-3xl text-white">{views.total}</p>
+                <p className="font-display text-xl text-white">{views.total}</p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-zinc-500">Total views</p>
               </div>
               <div className="rounded-xl border border-white/8 bg-white/[0.02] p-4 text-center">
-                <p className="font-display text-3xl text-brand-400">{views.last7}</p>
+                <p className="font-display text-xl text-brand-400">{views.last7}</p>
                 <p className="mt-1 text-[10px] uppercase tracking-[0.2em] text-zinc-500">Last 7 days</p>
               </div>
             </div>
@@ -225,7 +225,7 @@ export default function AdminDashboardPage() {
                   {views.top.map((t) => (
                     <li key={t.path} className="flex items-center justify-between gap-3 text-sm">
                       <span className="truncate text-zinc-300">{t.path}</span>
-                      <span className="font-display text-lg text-brand-400">{t.count}</span>
+                      <span className="font-display text-base text-brand-400">{t.count}</span>
                     </li>
                   ))}
                 </ul>

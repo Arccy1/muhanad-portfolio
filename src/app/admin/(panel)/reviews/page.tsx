@@ -164,7 +164,7 @@ export default function AdminReviewsPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="flex items-center gap-3 font-display text-3xl tracking-wide text-white">
+          <h1 className="flex items-center gap-3 font-display text-xl tracking-wide text-white">
             <Star size={24} className="text-brand-500" /> CLIENT REVIEWS
           </h1>
           <p className="mt-1 text-sm text-zinc-500">

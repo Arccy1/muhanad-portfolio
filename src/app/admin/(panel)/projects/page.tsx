@@ -216,7 +216,7 @@ export default function AdminProjectsPage() {
     return (
       <div>
         <div className="mb-8 flex items-center justify-between">
-          <h1 className="font-display text-3xl tracking-wide text-white">
+          <h1 className="font-display text-xl tracking-wide text-white">
             {editing === "new" ? "ADD PROJECT" : "EDIT PROJECT"}
           </h1>
         </div>
@@ -239,7 +239,7 @@ export default function AdminProjectsPage() {
     <div>
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white">PROJECTS</h1>
+          <h1 className="font-display text-xl tracking-wide text-white">PROJECTS</h1>
           <p className="mt-1 text-sm text-zinc-500">{projects.length} total — manage your portfolio content.</p>
         </div>
         <button

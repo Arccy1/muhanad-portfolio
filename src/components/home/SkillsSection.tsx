@@ -8,7 +8,7 @@ function SkillBar({ skill, index }: { skill: SkillDTO; index: number }) {
     <div>
       <div className="mb-2.5 flex items-center justify-between">
         <span className="text-sm font-medium text-zinc-200">{skill.name}</span>
-        <span className="font-display text-lg text-brand-400">{skill.level}%</span>
+        <span className="font-display text-base text-brand-400">{skill.level}%</span>
       </div>
       {/* observe the full-width track: a 0-width bar near the screen edge never "enters" the viewport */}
       <motion.div
@@ -44,7 +44,7 @@ export default function SkillsSection({ skills }: { skills: SkillDTO[] }) {
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <p className="section-kicker justify-center">Expertise</p>
-          <h2 className="heading-display mt-4 text-4xl text-white sm:text-5xl lg:text-6xl">
+          <h2 className="heading-display mt-4 text-2xl text-white sm:text-3xl lg:text-4xl">
             MY <span className="text-gradient">SKILLS</span>
           </h2>
           <p className="mt-4 text-base leading-relaxed text-zinc-400">

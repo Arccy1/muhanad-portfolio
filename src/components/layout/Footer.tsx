@@ -59,11 +59,11 @@ export default function Footer({ content, socials }: Props) {
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-[1.4fr_1fr_1.2fr]">
         <div>
           <Link href="/" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-500/50 bg-brand-600/10 font-display text-2xl text-brand-500">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg border border-brand-500/50 bg-brand-600/10 font-display text-lg text-brand-500">
               M
             </span>
             <span className="leading-tight">
-              <span className="block font-display text-xl tracking-wider text-white">MUHANAD EL-MAHDY</span>
+              <span className="block font-display text-base tracking-wider text-white">MUHANAD EL-MAHDY</span>
               <span className="block text-[10px] uppercase tracking-[0.3em] text-brand-400">
                 {lang === "ar" ? "مونتير فيديو ومصمم موشن" : "Video Editor & Motion Designer"}
               </span>

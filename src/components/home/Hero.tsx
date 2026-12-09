@@ -51,7 +51,7 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
       {/* Giant watermark */}
       <span
         aria-hidden
-        className="text-stroke pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[11rem] leading-none opacity-40 xl:block"
+        className="text-stroke pointer-events-none absolute -right-6 top-1/2 hidden -translate-y-1/2 select-none font-display text-[6.6rem] leading-none opacity-40 xl:block"
       >
         2026
       </span>
@@ -70,7 +70,7 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
           {badge}
         </motion.p>
 
-        <h1 className="heading-display mt-7 text-[15vw] text-white sm:text-7xl lg:text-8xl xl:text-[7.5rem]">
+        <h1 className="heading-display mt-7 text-[9vw] text-white sm:text-5xl lg:text-6xl xl:text-[4.5rem]">
           <KineticText text={heading} highlightTail delay={0.3} stagger={0.026} />
         </h1>
 
@@ -88,7 +88,7 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
             transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
           />
           <motion.p
-            className="font-display text-xl text-brand-400 sm:text-2xl"
+            className="font-display text-base text-brand-400 sm:text-lg"
             initial={{ letterSpacing: "0.55em", opacity: 0 }}
             animate={{ letterSpacing: "0.3em", opacity: 1 }}
             transition={{ duration: 1.2, delay: 0.75, ease: EASE }}

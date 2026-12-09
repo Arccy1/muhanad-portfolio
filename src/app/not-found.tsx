@@ -7,7 +7,7 @@ export default function NotFound() {
         <div className="absolute left-1/2 top-1/2 h-[600px] w-[600px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand-600/10 blur-[140px]" />
       </div>
       <p className="section-kicker">Error 404</p>
-      <h1 className="heading-display mt-4 text-7xl text-white md:text-9xl">
+      <h1 className="heading-display mt-4 text-5xl text-white md:text-7xl">
         SCENE <span className="text-gradient">NOT FOUND</span>
       </h1>
       <p className="mt-6 max-w-md text-zinc-400">

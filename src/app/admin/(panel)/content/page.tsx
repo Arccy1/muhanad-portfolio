@@ -147,7 +147,7 @@ export default function AdminContentPage() {
     <div>
       <div className="sticky top-[64px] z-20 lg:top-0 mb-8 flex flex-wrap items-center justify-between gap-4 bg-ink/90 py-3 backdrop-blur-md">
         <div>
-          <h1 className="font-display text-3xl tracking-wide text-white">SITE CONTENT</h1>
+          <h1 className="font-display text-xl tracking-wide text-white">SITE CONTENT</h1>
           <p className="mt-1 text-sm text-zinc-500">Homepage hero, stats, showreel, about text and social links.</p>
         </div>
         <button

@@ -48,7 +48,7 @@ export function StatsBand({ stats }: StatsProps) {
           <div key={stat.label} className="relative px-4 py-10 text-center">
             <StatNumber
               value={stat.value}
-              className="heading-display block text-4xl text-white sm:text-5xl"
+              className="heading-display block text-2xl text-white sm:text-3xl"
             />
             <span
               aria-hidden

@@ -30,7 +30,7 @@ export default function StartProjectPage() {
           >
             <ArrowLeft size={16} /> Prefer a simple form?
           </Link>
-          <h1 className="heading-display mt-5 text-5xl text-white sm:text-6xl">
+          <h1 className="heading-display mt-5 text-3xl text-white sm:text-4xl">
             START A <span className="text-gradient">PROJECT</span>
           </h1>
           <p className="mt-5 text-lg leading-relaxed text-zinc-400">
