@@ -2,16 +2,6 @@
 
 import { useEffect, useRef } from "react";
 
-// Camera per slide: the board tilts like a 3D scene and pans sideways so the chip sits
-// opposite the content (content enters from the right on even slides, from the left on odd).
-const CAMERA = [
-  "translate3d(-26vw, 0, 0) rotateX(58deg) rotateZ(-38deg)",
-  "translate3d(24vw, 2vh, 120px) rotateX(56deg) rotateZ(38deg)",
-  "translate3d(-24vw, -2vh, 60px) rotateX(60deg) rotateZ(-20deg)",
-  "translate3d(26vw, 0, 160px) rotateX(54deg) rotateZ(24deg)",
-];
-const LAST = "translate3d(0, 22vh, -120px) rotateX(64deg) rotateZ(-45deg)";
-
 const SIZE = 2400;
 const C = SIZE / 2;
 type Pts = [number, number][];
@@ -76,8 +66,11 @@ function pixelTexture(): string {
   return `url(${c.toDataURL()})`;
 }
 
-/** Fixed 3D circuit board with a glowing chip; the "camera" moves to a new spot per slide. */
-export default function DeckBoard({ index, count, moving }: { index: number; count: number; moving: boolean }) {
+/**
+ * Site-wide background: fixed 3D circuit board with a glowing chip. Lives in the site layout,
+ * so it stays put while pages change; the camera swings in once (html.site-ready, see globals.css).
+ */
+export default function SiteBoard() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pulsesRef = useRef<SVGGElement>(null);
   const chipRef = useRef<HTMLDivElement>(null);
@@ -103,11 +96,9 @@ export default function DeckBoard({ index, count, moving }: { index: number; cou
     chipRef.current?.style.setProperty("--pix", pixelTexture());
   }, []);
 
-  const camera = index === count - 1 ? LAST : CAMERA[index % CAMERA.length];
-
   return (
-    <div aria-hidden className={`deck-scene${moving ? " is-moving" : ""}`}>
-      <div className="deck-board" style={{ transform: camera, opacity: index === 0 ? 1 : 0.55 }}>
+    <div aria-hidden className="deck-scene">
+      <div className="deck-board">
         <div className="deck-floor-glow" />
         <canvas ref={canvasRef} width={SIZE} height={SIZE} />
         <svg viewBox={`0 0 ${SIZE} ${SIZE}`}>

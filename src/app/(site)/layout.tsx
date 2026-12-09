@@ -3,7 +3,7 @@ import Footer from "@/components/layout/Footer";
 import ScrollProgress from "@/components/layout/ScrollProgress";
 import PageTracker from "@/components/site/PageTracker";
 import PageLoader from "@/components/site/PageLoader";
-import CinematicBackground from "@/components/site/CinematicBackground";
+import SiteBoard from "@/components/site/SiteBoard";
 import { LanguageProvider } from "@/components/site/LanguageProvider";
 import { getSiteContent, getSocials } from "@/lib/content";
 
@@ -13,8 +13,8 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
   const socials = getSocials(content);
   return (
     <LanguageProvider>
-      <PageLoader />
-      <CinematicBackground />
+      <PageLoader reelSrc={content["showreel.videoUrl"] || undefined} />
+      <SiteBoard />
       <ScrollProgress />
       <Navbar />
       <main className="min-h-screen">{children}</main>

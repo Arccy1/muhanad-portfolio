@@ -47,8 +47,8 @@ export default function Hero({ badge, heading, subheading, description, videoUrl
       <Spotlight />
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-28 pt-36 sm:px-8 lg:pb-32">
-        {/* content sits on the right; the 3D chip of the home deck sits on the left */}
-        <div className="lg:ml-auto lg:w-[56%]">
+        {/* content sits on the right (chip of the site background on the left); slides in once the site is ready */}
+        <div className="hero-enter lg:ml-auto lg:w-[56%]">
         <motion.p
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
