@@ -56,7 +56,12 @@ export default function PageLoader() {
   // First visit: count 0 → 100, then reveal the page.
   useEffect(() => {
     run(100, FIRST_LOAD_S, EASE, () => setVisible(false));
-    return () => anim.current?.stop();
+    // timer backup: animation frames can be throttled (low-power mode), the reveal must not be
+    const t = setTimeout(() => setVisible(false), FIRST_LOAD_S * 1000 + 300);
+    return () => {
+      anim.current?.stop();
+      clearTimeout(t);
+    };
   }, []);
 
   // Blinking "…" while visible.
@@ -93,7 +98,11 @@ export default function PageLoader() {
     pending.current = null;
     const wait = Math.max(0, NAV_MIN_MS - (performance.now() - navStart.current));
     const t = setTimeout(() => run(100, 0.35, EASE, () => setVisible(false)), wait);
-    return () => clearTimeout(t);
+    const backup = setTimeout(() => setVisible(false), wait + 650); // same reason as above
+    return () => {
+      clearTimeout(t);
+      clearTimeout(backup);
+    };
   }, [pathname]);
 
   // Safety net: never leave the site covered if a navigation is cancelled.
