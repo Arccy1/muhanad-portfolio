@@ -59,10 +59,16 @@ export async function getSiteContent(): Promise<SiteContent> {
   }
 }
 
+/** Admin can store a plain phone number (e.g. +20 100 123 4567); turn it into a direct-chat link. */
+export function toWhatsAppLink(value: string | undefined): string {
+  const v = (value ?? "").trim();
+  return /^\+?[\d\s().-]{7,}$/.test(v) ? `https://wa.me/${v.replace(/\D/g, "")}` : v;
+}
+
 export function getSocials(content: SiteContent) {
   return {
     email: content["socials.email"],
-    whatsapp: content["socials.whatsapp"],
+    whatsapp: toWhatsAppLink(content["socials.whatsapp"]),
     instagram: content["socials.instagram"],
     youtube: content["socials.youtube"],
     tiktok: content["socials.tiktok"],

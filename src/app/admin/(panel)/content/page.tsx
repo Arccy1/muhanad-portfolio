@@ -70,7 +70,7 @@ const GROUPS: { title: string; fields: { key: string; label: string; type?: "tex
     title: "Contact & socials",
     fields: [
       { key: "socials.email", label: "Email" },
-      { key: "socials.whatsapp", label: "WhatsApp link" },
+      { key: "socials.whatsapp", label: "WhatsApp number (e.g. +20 100 123 4567)" },
       { key: "socials.instagram", label: "Instagram link" },
       { key: "socials.linkedin", label: "LinkedIn link" },
     ],
