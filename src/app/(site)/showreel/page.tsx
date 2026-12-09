@@ -32,7 +32,7 @@ export default async function ShowreelPage() {
         />
         <div className="relative mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal className="mx-auto max-w-3xl text-center">
-            <p className="section-kicker justify-center">Showreel 2026</p>
+            <p className="section-kicker justify-center">Showreel</p>
             <h1 className="heading-display mt-5 text-4xl text-white sm:text-5xl lg:text-6xl">
               MY <span className="text-gradient">SHOWREEL</span>
             </h1>
@@ -45,7 +45,7 @@ export default async function ShowreelPage() {
                 <VideoPlayer
                   src={videoUrl}
                   poster={content["showreel.poster"] || undefined}
-                  title="Showreel 2026"
+                  title="Showreel"
                   className="shadow-glow-lg"
                 />
               </div>

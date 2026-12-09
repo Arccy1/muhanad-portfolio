@@ -8,7 +8,7 @@ export { LIVE_SITE_URL } from "./utils";
 
 /** Fallback values used when a key has not been customized in the admin. */
 export const DEFAULT_CONTENT: Record<string, string> = {
-  "hero.badge": "SHOWREEL 2026 — AVAILABLE FOR FREELANCE",
+  "hero.badge": "SHOWREEL — AVAILABLE FOR FREELANCE",
   "hero.heading": "MUHANAD WAEL MAHDY",
   "hero.subheading": "VIDEO EDITOR & MOTION DESIGNER",
   "hero.description":

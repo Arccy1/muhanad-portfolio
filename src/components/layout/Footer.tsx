@@ -105,7 +105,7 @@ export default function Footer({ content, socials }: Props) {
       <div className="border-t border-white/5">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs text-zinc-600 sm:flex-row sm:px-8">
           <p>
-            © {new Date().getFullYear()} Muhanad Wael El-Mahdy. {t("footer.rights")}
+            © Muhanad Wael El-Mahdy. {t("footer.rights")}
           </p>
           <p>
             {t("footer.edited")} <span className="text-brand-500">●</span> {t("footer.by")}

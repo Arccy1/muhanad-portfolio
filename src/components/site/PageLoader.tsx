@@ -66,7 +66,7 @@ export default function PageLoader({ reelSrc }: { reelSrc?: string }) {
             Loading Portfolio
           </p>
           <p className="absolute bottom-6 right-6 text-xs uppercase tracking-[0.14em] text-zinc-500 sm:bottom-7 sm:right-8">
-            © {new Date().getFullYear()}, Muhanad El-Mahdy
+            © Muhanad El-Mahdy
           </p>
 
           <span className="font-display text-[clamp(22px,2.4vw,34px)] tracking-[0.12em] text-white">MUHANAD EL-MAHDY</span>

@@ -84,7 +84,7 @@ function TimelineStrip() {
         <span className="absolute left-[10%] top-1/2 h-3.5 w-0.5 -translate-y-1/2 bg-brand-500 shadow-glow-sm" />
       </span>
       <span className="rounded border border-white/10 bg-ink-900/80 px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.25em] text-zinc-500">
-        REEL_2026
+        SHOWREEL
       </span>
     </div>
   );
