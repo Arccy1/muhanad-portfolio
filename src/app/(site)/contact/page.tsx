@@ -3,6 +3,10 @@ import { Metadata } from "next";
 import { ArrowUpRight, Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import CopyEmail from "@/components/contact/CopyEmail";
+import WhatsAppLink from "@/components/contact/WhatsAppLink";
+
+const linkCls =
+  "mt-2 block truncate font-display text-2xl tracking-wide text-white after:absolute after:inset-0 after:rounded-3xl sm:text-[1.7rem]";
 import { getSiteContent, getSocials } from "@/lib/content";
 
 export const dynamic = "force-dynamic";
@@ -102,15 +106,21 @@ export default async function ContactPage() {
                 <div className="min-w-0">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-zinc-500">{ch.label}</p>
                   {/* the link's ::after covers the whole card, so the full card is clickable */}
-                  <a
-                    href={ch.href}
-                    target={ch.href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                    className="mt-2 block truncate font-display text-2xl tracking-wide text-white after:absolute after:inset-0 after:rounded-3xl sm:text-[1.7rem]"
-                    dir="ltr"
-                  >
-                    {ch.value}
-                  </a>
+                  {ch.label === "WhatsApp" ? (
+                    <WhatsAppLink href={ch.href} className={linkCls}>
+                      {ch.value}
+                    </WhatsAppLink>
+                  ) : (
+                    <a
+                      href={ch.href}
+                      target={ch.href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                      className={linkCls}
+                      dir="ltr"
+                    >
+                      {ch.value}
+                    </a>
+                  )}
                 </div>
                 <div className="mt-auto flex items-center justify-between gap-3">
                   <span className="text-sm font-medium text-brand-400">{ch.action} →</span>

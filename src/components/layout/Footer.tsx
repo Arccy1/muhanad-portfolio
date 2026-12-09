@@ -4,6 +4,10 @@ import Link from "next/link";
 import { Instagram, Linkedin, Mail, MessageCircle } from "lucide-react";
 import { useLang } from "@/components/site/LanguageProvider";
 import type { SiteContent } from "@/lib/content";
+import WhatsAppLink from "@/components/contact/WhatsAppLink";
+
+const socialCls =
+  "flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/60 hover:text-brand-400 hover:shadow-glow-sm";
 
 type Props = {
   content: SiteContent;
@@ -26,7 +30,7 @@ function SocialIcon({ href, label, children }: { href: string; label: string; ch
       rel="noopener noreferrer"
       aria-label={label}
       title={label}
-      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-zinc-400 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500/60 hover:text-brand-400 hover:shadow-glow-sm"
+      className={socialCls}
     >
       {children}
     </a>
@@ -92,7 +96,7 @@ export default function Footer({ content, socials }: Props) {
           <div className="mt-5 flex flex-wrap gap-2.5">
             <SocialIcon href={socials.instagram} label="Instagram"><Instagram size={17} /></SocialIcon>
             <SocialIcon href={socials.linkedin} label="LinkedIn"><Linkedin size={17} /></SocialIcon>
-            <SocialIcon href={socials.whatsapp} label="WhatsApp"><MessageCircle size={17} /></SocialIcon>
+            <WhatsAppLink href={socials.whatsapp} label="WhatsApp" className={socialCls}><MessageCircle size={17} /></WhatsAppLink>
             <SocialIcon href={`mailto:${socials.email}`} label="Email"><Mail size={17} /></SocialIcon>
           </div>
         </div>
