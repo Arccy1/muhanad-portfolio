@@ -3,6 +3,9 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin, unauthorized } from "@/lib/auth";
 import { getSiteContent } from "@/lib/content";
 
+// Without this Next prerenders GET at build time: Vercel then serves stale content and answers PUT with 405.
+export const dynamic = "force-dynamic";
+
 export async function GET() {
   return NextResponse.json({ content: await getSiteContent() });
 }
