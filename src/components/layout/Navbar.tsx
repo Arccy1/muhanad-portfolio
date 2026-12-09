@@ -122,7 +122,7 @@ export default function Navbar() {
           </Link>
           <Link
             href="/contact"
-            className="hidden rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-2.5 text-sm font-semibold text-onbrand shadow-glow transition hover:shadow-glow-lg hover:brightness-110 sm:inline-flex"
+            className="hidden whitespace-nowrap rounded-full bg-gradient-to-r from-brand-600 to-brand-500 px-6 py-2.5 text-sm font-semibold text-onbrand shadow-glow transition hover:shadow-glow-lg hover:brightness-110 sm:inline-flex"
           >
             {t("nav.hire")}
           </Link>
