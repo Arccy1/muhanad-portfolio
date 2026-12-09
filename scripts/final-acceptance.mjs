@@ -16,7 +16,8 @@ for (const p of pages) {
 try {
   const r = await fetch(BASE + "/api/auth/login", {
     method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ email: "mohannadwael1000@gmail.com", password: "eqXMGHh&A2!o+3m6" }),
+    // credentials come from .env-style env vars — never hardcode them (repo is public)
+    body: JSON.stringify({ email: process.env.ADMIN_EMAIL, password: process.env.ADMIN_PASSWORD }),
   });
   const cookie = (r.headers.get("set-cookie") || "").toLowerCase();
   r.status === 200 && cookie.includes("token") ? ok("admin login", "cookie set") : bad("admin login", "status " + r.status);
