@@ -15,7 +15,6 @@ const LINKS = [
   { href: "/about", key: "nav.about" },
   { href: "/services", key: "nav.services" },
   { href: "/showreel", key: "nav.showreel" },
-  { href: "/blog", key: "nav.blog" },
   { href: "/contact", key: "nav.contact" },
 ];
 

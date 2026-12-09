@@ -42,7 +42,6 @@ export default function Footer({ content, socials }: Props) {
     { href: "/about", label: t("nav.about") },
     { href: "/services", label: t("nav.services") },
     { href: "/showreel", label: t("nav.showreel") },
-    { href: "/blog", label: t("nav.blog") },
     { href: "/cv", label: t("nav.cv") },
     { href: "/contact", label: t("nav.contact") },
   ];
