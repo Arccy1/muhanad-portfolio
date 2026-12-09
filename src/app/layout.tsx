@@ -1,17 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Bebas_Neue, Inter } from "next/font/google";
+import localFont from "next/font/local";
 import { getSiteContent } from "@/lib/content";
 import "./globals.css";
 
-const display = Bebas_Neue({
+// Brand identity font (Tactic Sans Extended) for the whole site — headings use the heavy cut.
+const display = localFont({
+  src: "./fonts/TacticSansExd-Ult.ttf",
   weight: "400",
-  subsets: ["latin"],
   variable: "--font-display",
   display: "swap",
 });
 
-const sans = Inter({
-  subsets: ["latin"],
+const sans = localFont({
+  src: [
+    { path: "./fonts/TacticSansExd-Reg.ttf", weight: "400" },
+    { path: "./fonts/TacticSansExd-Med.ttf", weight: "500" },
+    { path: "./fonts/TacticSansExd-Bld.ttf", weight: "600" },
+    { path: "./fonts/TacticSansExd-Bld.ttf", weight: "700" },
+  ],
   variable: "--font-sans",
   display: "swap",
 });

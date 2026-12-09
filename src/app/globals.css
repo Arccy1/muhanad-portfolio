@@ -510,3 +510,7 @@ html.light .cine-bg__vignette { background: radial-gradient(ellipse at 50% 42%, 
     animation: none !important;
   }
 }
+
+/* Page loader failsafe: if JS never hydrates, never leave the site covered. */
+.page-loader { animation: page-loader-failsafe 0.4s ease 6s forwards; }
+@keyframes page-loader-failsafe { to { opacity: 0; visibility: hidden; } }
